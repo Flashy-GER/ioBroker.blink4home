@@ -164,6 +164,10 @@ class Blink4home extends utils.Adapter {
 				scope.timeout && clearTimeout(scope.timeout);
 				scope.timeout = setTimeout(scope.pollStatusFromBlinkServers, intsecs * 1000, scope, intsecs);
 			});
+		}).catch(error => {
+			scope.log.error('Blink setup error: ' + error);
+			scope.timeout && clearTimeout(scope.timeout);
+			scope.timeout = setTimeout(scope.pollStatusFromBlinkServers, intsecs * 1000, scope, intsecs);
 		});
 	}
 	
